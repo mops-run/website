@@ -264,11 +264,11 @@ button.button { border: 0; cursor: pointer; }
 
 /* Dashboard preview: a static picture of The Agency's environment page. */
 .board-body { display: grid; gap: var(--size-space-12); padding: var(--size-space-16); font: var(--typography-label); }
-.board-crumbs { color: var(--color-text-muted); }
-/* The labels in two lines: the period centred, then the left and right axis labels at the plot's edges (README, Dashboard preview). */
-.board-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--size-space-4) var(--size-space-8); white-space: nowrap; color: var(--color-text-muted); }
-.board-selects span:first-child { grid-column: 1 / -1; justify-self: center; }
-.board-selects span:nth-child(2) { justify-self: start; }
+.board-crumbs { color: var(--color-text-default); }
+/* The left axis label, the period and the right axis label: one line with the period centred over the plot,
+   and on narrow screens the period on a line above the axis labels (README, Dashboard preview). */
+.board-selects { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--size-space-4) var(--size-space-8); white-space: nowrap; color: var(--color-text-muted); }
+.board-selects span:nth-child(1) { justify-self: start; }
 .board-selects span:nth-child(3) { justify-self: end; }
 .board-plot { position: relative; }
 .board-plot svg { display: block; width: 100%; height: 140px; }
@@ -280,6 +280,9 @@ button.button { border: 0; cursor: pointer; }
 .marker-label { position: absolute; top: 0; transform: translateX(-50%); color: var(--color-text-version); font-size: var(--font-size-12); }
 .board-legend { display: flex; flex-wrap: wrap; gap: var(--size-space-16); margin: 0; padding: 0; list-style: none; color: var(--color-text-muted); }
 .board-legend li { display: inline-flex; align-items: center; gap: var(--size-space-8); }
+.board-legend li:nth-child(1) { color: var(--color-text-link); }
+/* color.chart.series-2 is too dark for text on the panel (WCAG AA); the audiences orange passes. */
+.board-legend li:nth-child(2) { color: var(--color-subsystem-audiences); }
 .swatch { width: 12px; height: 2px; }
 .swatch.one { background: var(--color-chart-series-1); }
 .swatch.two { background: var(--color-chart-series-2); }
@@ -287,7 +290,7 @@ button.button { border: 0; cursor: pointer; }
 .board-heading { color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
 .board-lists ul { display: grid; gap: var(--size-space-4); margin: var(--size-space-4) 0 0; padding: 0; list-style: none; }
 .board-active li { display: flex; justify-content: space-between; gap: var(--size-space-8); }
-.board-history li,
+.board-history li { color: var(--color-text-version); }
 .board .faint { color: var(--color-text-muted); }
 .marker-label.one { left: 36.7%; }
 .marker-label.two { left: 76.7%; }
@@ -297,6 +300,8 @@ button.button { border: 0; cursor: pointer; }
   .split { grid-template-columns: minmax(0, 1fr); }
   /* Stacked, each block shows its text before its illustration (README, Narrow). */
   .split.figure-left > figure { order: 0; }
+  .board-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-selects span:nth-child(2) { grid-row: 1; grid-column: 1 / -1; justify-self: center; }
   .cards,
   .cards.parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

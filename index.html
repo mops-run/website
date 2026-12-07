@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>mops - GitOps for Marketing</title>
-    <meta name="description" content="mops manages your campaigns on Git. Describe them in YAML, and review every change, drafted by you or by mops, as a pull request before mops applies it." />
+    <meta name="description" content="mops manages your marketing on Git. Define campaigns as a brief, review the drafts as a pull request, and mops deploys them to platforms after you approve." />
     <link rel="canonical" href="https://mops.run/" />
     <meta property="og:title" content="mops - GitOps for Marketing" />
-    <meta property="og:description" content="mops manages your campaigns on Git. Describe them in YAML, and review every change, drafted by you or by mops, as a pull request before mops applies it." />
+    <meta property="og:description" content="mops manages your marketing on Git. Define campaigns as a brief, review the drafts as a pull request, and mops deploys them to platforms after you approve." />
     <meta property="og:image" content="https://mops.run/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -27,7 +27,7 @@
         "@context": "https://schema.org",
         "@graph": [
           {"@type": "Organization", "@id": "https://mops.run/#organization", "name": "mops", "url": "https://mops.run/", "email": "run@mops.run", "logo": "https://mops.run/logo.svg"},
-          {"@type": "SoftwareApplication", "@id": "https://mops.run/#software", "name": "mops", "url": "https://mops.run/", "description": "mops manages your campaigns on Git. Describe them in YAML, and review every change, drafted by you or by mops, as a pull request before mops applies it.", "applicationCategory": "DeveloperApplication", "publisher": {"@id": "https://mops.run/#organization"}}
+          {"@type": "SoftwareApplication", "@id": "https://mops.run/#software", "name": "mops", "url": "https://mops.run/", "description": "mops manages your marketing on Git. Define campaigns as a brief, review the drafts as a pull request, and mops deploys them to platforms after you approve.", "applicationCategory": "DeveloperApplication", "publisher": {"@id": "https://mops.run/#organization"}}
         ]
       }
     </script>
@@ -45,21 +45,22 @@
         <div class="wrap split">
           <div class="stack">
             <div aria-hidden="true">
-              <p class="comment"># your campaigns on Git</p>
-              <p class="comment"># drafted by you or mops, merged by you</p>
+              <p class="comment"># marketing-as-code</p>
+              <p class="comment"># agentic campaign development</p>
             </div>
             <h1 id="hero-heading">GitOps for Marketing<span class="accent">_</span></h1>
-            <p class="lead">mops manages your campaigns on Git. Describe them in YAML, and add your own copy and images or let mops draft them. You review every change as a pull request, and mops applies it only after you merge.</p>
+            <p class="lead">mops manages your marketing on Git. You define campaigns as a structured brief and review the proposed drafts.</p>
+            <p class="lead">mops creates multiple versions as a pull request, and deploys to platforms after you approve it.</p>
             <p class="actions">
               <a class="button primary" href="#tell-me-more">Tell me more</a>
             </p>
           </div>
 
           <figure class="window" aria-label="Example proposal">
-            <div class="window-bar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="window-title">Agency / ana@example.com / Proposal #2</span></div>
+            <div class="window-bar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="window-title">Agency / ana@example.com / Brief #2</span></div>
             <div class="preview-head">
               <p class="preview-heading"><span class="preview-title">#2 Spring launch DE</span> <span class="badge ok">Open</span></p>
-              <p class="preview-line">Ana Lopez wants to change linkedin-ads-1 · v2 by mops agent</p>
+              <p class="preview-line">Ana Lopez wants to change linkedin-ads-1 · v2</p>
             </div>
             <div class="diff">
               <p class="diff-file">linkedin-ads-1/assets/spring-launch-copy.yaml</p>
@@ -98,34 +99,34 @@
       <section id="how" aria-labelledby="how-heading">
         <div class="wrap stack-lg">
           <div class="intro">
-            <p class="comment" aria-hidden="true"># how it works</p>
+            <p class="comment" aria-hidden="true"># workflow</p>
             <h2 id="how-heading">How it works</h2>
-            <p class="sub">The loop you already use for infrastructure, now on your campaigns.</p>
+            <p class="sub">The agentic CI/CD loop you already use for code, now for your marketing campaigns.</p>
           </div>
           <ol class="cards">
             <li class="card">
               <span class="step-no">01</span>
-              <h3>Describe</h3>
-              <p>Write down the state you want in YAML: campaigns, budgets, targeting and the prompts for the copy and images.</p>
+              <h3>Brief</h3>
+              <p>Prompt the desired campaign changes, and mops will translate them into a reviewable YAML update of platform accounts.</p>
               <code>campaign.yaml</code>
             </li>
             <li class="card">
               <span class="step-no">02</span>
               <h3>Draft</h3>
-              <p>Draft the campaign with its copy and images, yourself or with an agent, and open it as a pull request.</p>
+              <p>mops will draft copy and create assets for your campaigns as a reviewable pull request on Git.</p>
               <code>pull request</code>
             </li>
             <li class="card">
               <span class="step-no">03</span>
               <h3>Review</h3>
-              <p>Your team comments on any line, asks for new candidates and approves. The plan shows exactly what will change in the account.</p>
-              <code>approved · checks passed</code>
+              <p>Comment to update the brief and create new draft versions. You can always roll it back. Approve when ready.</p>
+              <code>checks · approval</code>
             </li>
             <li class="card">
               <span class="step-no">04</span>
               <h3>Apply</h3>
-              <p>Merge, and mops brings your accounts in line with your main branch. New campaigns start paused.</p>
-              <code>&gt; mops ads apply</code>
+              <p>mops will bring your platform accounts in sync with the approved campaigns.</p>
+              <code>&gt; mops apply</code>
             </li>
           </ol>
         </div>
@@ -134,16 +135,15 @@
       <section id="dashboard" aria-labelledby="dashboard-heading">
         <div class="wrap split figure-left">
           <div class="stack">
-            <p class="comment" aria-hidden="true"># results</p>
-            <h2 id="dashboard-heading">See what each change did</h2>
-            <p class="lead">The Agency plots daily spend, impressions, clicks, conversions and CPC for each account, campaign group and campaign.</p>
-            <p class="lead">Each merged proposal can show as a marker, so a CPC change lines up with its commit.</p>
+            <p class="comment" aria-hidden="true"># data</p>
+            <h2 id="dashboard-heading">Focus on performance</h2>
+            <p class="lead">Every change in campaign performance can be tracked down to an individual commit. You can access all the data your platforms record, such as spend, impressions and CPC, and analyse historic performance down to the individual ad level.</p>
           </div>
           <figure class="window board" aria-label="Example dashboard">
             <div class="window-bar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="window-title">Agency / ana@example.com</span></div>
             <div class="board-body">
-              <p class="board-crumbs">All channels / linkedin-ads-1</p>
-              <p class="board-selects"><span>Period: Last 30 days</span><span>Left: Spend</span><span>Right: CPC</span></p>
+              <p class="board-crumbs">All accounts / linkedin-ads-1</p>
+              <p class="board-selects"><span>Left: Spend</span><span>Period: Last 30 days</span><span>Right: CPC</span></p>
               <div class="board-plot">
                 <svg viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Daily spend and CPC of the last 30 days, with markers for proposals 1 and 2">
                   <line class="marker" vector-effect="non-scaling-stroke" x1="110" y1="8" x2="110" y2="112" />
@@ -168,8 +168,8 @@
                 <div class="board-history">
                   <p class="board-heading">History</p>
                   <ul>
-                    <li>2026-09-15 #2 Spring launch DE: new ads for Germany</li>
-                    <li>2026-09-01 #1 Spring launch EMEA: new headline and introductory text</li>
+                    <li>#2 [2026-09-15] Spring launch DE: new ads for Germany</li>
+                    <li>#1 [2026-09-01] Spring launch EMEA</li>
                   </ul>
                 </div>
               </div>
@@ -181,34 +181,34 @@
       <section id="manages" aria-labelledby="manages-heading">
         <div class="wrap stack-lg">
           <div class="intro">
-            <p class="comment" aria-hidden="true"># what mops manages</p>
-            <h2 id="manages-heading">From channels to reports</h2>
+            <p class="comment" aria-hidden="true"># components</p>
+            <h2 id="manages-heading">Unified view of marketing</h2>
           </div>
           <ul class="cards parts">
             <li class="card">
               <div class="part-top"><span class="dot channels"></span><span class="badge ok">Platforms</span></div>
               <h3>Channels</h3>
-              <p>LinkedIn Ads and Customer.io newsletters. Google Ads and Meta Ads are coming.</p>
+              <p>Multiple ad and marketing platforms managed together.</p>
             </li>
             <li class="card">
-              <div class="part-top"><span class="dot audiences"></span><span class="badge ok">Targeting</span></div>
+              <div class="part-top"><span class="dot audiences"></span><span class="badge ok">Clients</span></div>
               <h3>Audiences</h3>
-              <p>Targeting in YAML, and your platform segments by ID.</p>
+              <p>Customer lists, segments and attribute-based definitions.</p>
             </li>
             <li class="card">
-              <div class="part-top"><span class="dot assets"></span><span class="badge ok">Images and copy</span></div>
+              <div class="part-top"><span class="dot assets"></span><span class="badge ok">Creatives</span></div>
               <h3>Assets</h3>
-              <p>Copy and images, generated or added by hand, versioned with the campaigns that use them.</p>
+              <p>Text and media, versioned and stored in the cloud.</p>
             </li>
             <li class="card">
-              <div class="part-top"><span class="dot campaigns"></span><span class="badge ok">LinkedIn Ads</span></div>
+              <div class="part-top"><span class="dot campaigns"></span><span class="badge ok">Execution</span></div>
               <h3>Campaigns</h3>
-              <p>Campaign groups, campaigns and their ads, with audiences, assets and budgets.</p>
+              <p>Campaigns and individual ads, sharing audiences and assets.</p>
             </li>
             <li class="card">
-              <div class="part-top"><span class="dot reports"></span><span class="badge ok">In The Agency</span></div>
+              <div class="part-top"><span class="dot reports"></span><span class="badge ok">Results</span></div>
               <h3>Reports</h3>
-              <p>Daily spend, impressions, clicks and conversions, read live from LinkedIn for the dashboard.</p>
+              <p>Daily spend, impressions, clicks and conversions.</p>
             </li>
           </ul>
         </div>
@@ -218,16 +218,15 @@
         <div class="wrap split">
           <div class="stack">
             <p class="comment" aria-hidden="true"># agents</p>
-            <h2 id="agents-heading">You or agents draft, you merge</h2>
-            <p class="lead">Start from a brief, or write the config yourself. Add your own copy and images, or let mops draft them from a recipe. Comment on a recipe and apply your comments: mops adds them to its prompt and generates new candidates.</p>
-            <p class="lead">Agents never apply. A person approves and merges every change.</p>
+            <h2 id="agents-heading">Agentic development</h2>
+            <p class="lead">A brief is a prompt to create a structured campaign state and generate all necessary assets as a campaign draft. Comments revise the prompt and create new draft versions, until approved, merged and applied to platforms.</p>
           </div>
           <figure class="panel checklist" aria-label="Example merge checklist">
             <p class="checklist-title">Merge</p>
             <ul>
               <li><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>Checks passed on v2</li>
-              <li><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>Approved by a person: Ana Lopez</li>
-              <li><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>No review requests changes</li>
+              <li><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg><strong>Approved by: Ana Lopez</strong></li>
+              <li><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>No unresolved comments</li>
             </ul>
             <div class="checklist-foot"><span class="checklist-status">Ready to merge</span><span class="label">Merge and Apply</span></div>
           </figure>
@@ -239,7 +238,7 @@
           <div class="stack">
             <p class="comment" aria-hidden="true"># history</p>
             <h2 id="history-heading">Your Git log is your account history</h2>
-            <p class="lead">Every change is a reviewed commit with its reason in the message. <code>git revert</code> restores an earlier config, and the next apply makes the changes the vendor allows. It can't take back ad spend or a sent newsletter.</p>
+            <p class="lead">Every campaign change is a reviewed commit, and the main branch is the history of your platform changes.</p>
           </div>
           <figure class="window" aria-label="Example Git history">
             <div class="window-bar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="window-title">production</span></div>
@@ -257,15 +256,15 @@
 
       <section id="tell-me-more" class="cta" aria-labelledby="cta-heading">
         <div class="wrap stack">
-          <h2 id="cta-heading">Hear when The Agency opens</h2>
-          <p class="sub">mops is in private preview. Leave your email to hear what it does and when you can try it.</p>
+          <h2 id="cta-heading">Interested?</h2>
+          <p class="sub">mops is in development. Leave your email to hear more and try it when ready.</p>
           <form class="signup" method="post" action="https://eu.customerioforms.com/forms/submit_action?site_id=4153de1a5bd8facf9814&amp;form_id=tell-me-more&amp;success_url=https%3A%2F%2Fmops.run%2F%23thanks" aria-labelledby="cta-heading">
             <label for="email">Email</label>
             <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="consent" />
             <button class="button primary" type="submit">Tell me more</button>
           </form>
           <p id="thanks" class="thanks" role="status">Thanks. Check your inbox for an email from run@mops.run, and reply to tell mops what you need.</p>
-          <p id="consent" class="sub">Emails about mops only. Unsubscribe at any time.</p>
+          <p id="consent" class="sub">Emails are about mops only. Unsubscribe at any time.</p>
         </div>
       </section>
     </main>
