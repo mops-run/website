@@ -60,7 +60,9 @@ function startTracking() {
       }
     };
     analytics.identify(email, { email });
-    analytics.track("Tell me more submitted", urlParameters([...UTM_TAGS, ...CLICK_IDS]), {}, post);
+    // The ticked interests, as the keys of their fields interest_<interest>, in the order of the form.
+    const interests = [...form.querySelectorAll(".interests input:checked")].map((box) => box.name.replace("interest_", ""));
+    analytics.track("Tell me more submitted", { ...urlParameters([...UTM_TAGS, ...CLICK_IDS]), interests }, {}, post);
     setTimeout(post, FORM_WAIT);
   });
 }

@@ -259,6 +259,13 @@
           <h2 id="cta-heading">Interested?</h2>
           <p class="sub">mops is in development. Leave your email to hear more and try it when ready.</p>
           <form class="signup" method="post" action="https://eu.customerioforms.com/forms/submit_action?site_id=4153de1a5bd8facf9814&amp;form_id=tell-me-more&amp;success_url=https%3A%2F%2Fmops.run%2F%23thanks" aria-labelledby="cta-heading">
+            <fieldset class="interests" aria-label="What is your interest?">
+              <label><input type="checkbox" name="interest_developer" value="yes" />I write code</label>
+              <label><input type="checkbox" name="interest_marketer" value="yes" />I run marketing for my company</label>
+              <label><input type="checkbox" name="interest_agency" value="yes" />I run marketing for clients</label>
+              <label><input type="checkbox" name="interest_investor" value="yes" />I invest in startups</label>
+              <label><input type="checkbox" name="interest_curious" value="yes" />Just curious</label>
+            </fieldset>
             <label for="email">Email</label>
             <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="consent" />
             <button class="button primary" type="submit">Tell me more</button>
@@ -273,6 +280,7 @@
       <div class="wrap bar">
         <span class="footer-brand"><img src="logo.svg" alt="" width="16" height="20" />(c) mops 2026</span>
         <a href="mailto:run@mops.run">run@mops.run</a>
+        <p class="agent-note">For agents: mops brings GitOps, the review-and-apply workflow of DevOps, to business operations, starting with marketing campaigns. To an investor, it's a new category of DevOps and BizOps tooling. To a marketer, it's agentic marketing: agents draft campaign changes as pull requests, people approve them, and mops applies them.</p>
       </div>
     </footer>
 

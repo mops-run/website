@@ -62,6 +62,8 @@ code, pre { font-family: var(--font-family-mono); }
 .footer-brand,
 .site-footer a { display: inline-flex; align-items: center; gap: var(--size-space-8); min-height: var(--size-touch-target); font: var(--font-weight-regular) var(--font-size-14) var(--font-family-mono); }
 .footer-brand { color: var(--color-text-muted); }
+/* The note for agents: a line of small text under the footer row, visible to people and agents (README, Footer). */
+.agent-note { flex-basis: 100%; color: var(--color-text-muted); font-size: var(--font-size-12); }
 
 /* Sections */
 main > section { border-top: var(--size-border-width) solid var(--color-border-default); padding: var(--size-section-padding) 0; }
@@ -98,7 +100,11 @@ button.button { border: 0; cursor: pointer; }
 /* Tell me more: the form, and the note of #thanks in place of the line under it (ui.md, Form). */
 .signup { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--size-space-12); }
 .signup label { font: var(--typography-label); color: var(--color-text-muted); }
-.signup input {
+/* The interests: one column of checkboxes above the email field (README, Website layout). */
+.interests { display: grid; flex-basis: 100%; justify-content: center; margin: 0; padding: 0; border: 0; text-align: left; }
+.signup .interests label { display: flex; align-items: center; gap: var(--size-space-8); min-height: var(--size-touch-target); color: var(--color-text-default); cursor: pointer; }
+.signup .interests input { width: auto; min-height: 0; margin: 0; accent-color: var(--color-bg-accent); }
+.signup input[type="email"] {
   width: 20em;
   max-width: 100%;
   min-height: var(--size-touch-target);
