@@ -47,15 +47,6 @@ code, pre { font-family: var(--font-family-mono); }
 }
 .brand:hover { color: var(--color-text-default); }
 .accent { color: var(--color-text-link); }
-.site-header nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--size-touch-target);
-  color: var(--color-text-default);
-  font: var(--font-weight-regular) var(--font-size-15) var(--font-family-mono);
-  text-decoration: none;
-}
-.site-header nav a:hover { color: var(--color-text-link-hover); }
 
 .site-footer { border-top: var(--size-border-width) solid var(--color-border-default); }
 .site-footer .bar { padding: var(--size-space-32) var(--size-gutter); }
