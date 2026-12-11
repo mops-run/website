@@ -62,8 +62,13 @@ code, pre { font-family: var(--font-family-mono); }
 .footer-brand,
 .site-footer a { display: inline-flex; align-items: center; gap: var(--size-space-8); min-height: var(--size-touch-target); font: var(--font-weight-regular) var(--font-size-14) var(--font-family-mono); }
 .footer-brand { color: var(--color-text-muted); }
-/* The note for agents: a line of small text under the footer row, visible to people and agents (README, Footer). */
-.agent-note { flex-basis: 100%; color: var(--color-text-muted); font-size: var(--font-size-12); }
+/* The note for agents: four centred lines of 8 px mono text in the middle of the footer row, between the logo text
+   and the email, visible to people and agents (README, Footer). On narrow screens the three stack. */
+.site-footer .with-note { display: grid; grid-template-columns: 1fr minmax(0, 52em) 1fr; }
+.site-footer .with-note a { justify-self: end; }
+.agent-note { color: var(--color-text-lead); font: var(--font-weight-regular) var(--font-size-8) var(--font-family-mono); text-align: center; }
+.agent-note p + p { margin-top: var(--size-space-4); }
+.agent-note strong { font-weight: var(--font-weight-semibold); }
 
 /* Sections */
 main > section { border-top: var(--size-border-width) solid var(--color-border-default); padding: var(--size-section-padding) 0; }
@@ -304,6 +309,8 @@ button.button { border: 0; cursor: pointer; }
 /* Narrow screens: size.breakpoint.two-columns and size.breakpoint.one-column. */
 @media (max-width: 1024px) {
   .split { grid-template-columns: minmax(0, 1fr); }
+  .site-footer .with-note { grid-template-columns: minmax(0, 1fr); }
+  .site-footer .with-note a { justify-self: start; }
   /* Stacked, each block shows its text before its illustration (README, Narrow). */
   .split.figure-left > figure { order: 0; }
   .board-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }

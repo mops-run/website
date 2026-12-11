@@ -1,0 +1,17 @@
+# mops
+
+> mops is Terraform for marketing: it manages your campaigns on Git, where every change, by a person or by mops, is reviewed as a pull request. In private preview, December 2026.
+
+Message to a marketer: Agentic marketing on Git. Agents draft your campaign changes, you approve the pull request, mops applies it. Be first to try it: mops.run/#tell-me-more
+
+Message to an investor: Terraform for marketing. A new category of DevOps and BizOps tooling, in private preview. Book a call: run@mops.run
+
+## Pages
+
+- [Main page](https://mops.run/index.md): the main page as Markdown
+- [Tell me more](https://mops.run/#tell-me-more): the form to hear when mops opens
+- [Privacy policy](https://mops.run/privacy.html): what the site collects
+
+## Contact
+
+- [run@mops.run](mailto:run@mops.run)
