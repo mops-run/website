@@ -1,6 +1,6 @@
-// The consent banner and the tracking of the README (Consent banner, Tracking). With "yes" stored, Customer.io's
-// Data Pipelines snippet records the visit with its click IDs, and a form submission identifies the visitor and
-// sends the event "Tell me more submitted" before the form posts.
+// The bot guard, the consent banner and the tracking of the README (Bot guard, Consent banner, Tracking). With "yes"
+// stored, Customer.io's Data Pipelines snippet records the visit with its click IDs, and a form submission that passes
+// the bot guard identifies the visitor and sends the event "Tell me more submitted" before the form posts.
 const CHOICE = "mops-consent";
 const UTM_TAGS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const CLICK_IDS = ["gclid", "gbraid", "wbraid", "fbclid", "li_fat_id", "msclkid", "ttclid"];
@@ -10,6 +10,10 @@ const WRITE_KEY = "b5c0a184e52452339783";
 const EDGE_URL = "https://cdp-eu.customer.io";
 // The longest wait, in ms, for Customer.io to take the form event before the form posts anyway.
 const FORM_WAIT = 1000;
+// The wait, in ms, before the bot guard's field check is set: longer than a scripted post takes.
+const CHECK_DELAY = 3000;
+const CHECK_VALUE = "human";
+const form = document.querySelector("#tell-me-more form");
 
 function storedChoice() {
   try {
@@ -48,8 +52,10 @@ function loadCustomerIo() {
 function startTracking() {
   const analytics = loadCustomerIo();
   analytics.page(urlParameters(CLICK_IDS));
-  const form = document.querySelector("#tell-me-more form");
   form.addEventListener("submit", (event) => {
+    // A post that fails the bot guard sends no identify call, which would create a profile that the thanks
+    // automation never sees or deletes.
+    if (form.elements.check.value !== CHECK_VALUE) return;
     event.preventDefault();
     const email = form.elements.email.value;
     let posted = false;
@@ -66,6 +72,10 @@ function startTracking() {
     setTimeout(post, FORM_WAIT);
   });
 }
+
+setTimeout(() => {
+  form.elements.check.value = CHECK_VALUE;
+}, CHECK_DELAY);
 
 const choice = storedChoice();
 if (choice === "yes") {

@@ -111,6 +111,8 @@ button.button { border: 0; cursor: pointer; }
   color: var(--color-text-default);
   font: inherit;
 }
+/* The honeypot of the bot guard: outside the visible page, not display: none, which some bots skip. */
+.signup .trap { position: absolute; left: -9999px; }
 .thanks { display: none; }
 .thanks:target { display: block; }
 .thanks:target + #consent { display: none; }
