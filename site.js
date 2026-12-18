@@ -1,6 +1,7 @@
-// The bot guard, the consent banner and the tracking of the README (Bot guard, Consent banner, Tracking). With "yes"
-// stored, Customer.io's Data Pipelines snippet records the visit with its click IDs, and a form submission that passes
-// the bot guard identifies the visitor and sends the event "Tell me more submitted" before the form posts.
+// The form, the consent banner and the tracking of the README (Bot guard, Consent banner, Tracking). The form goes to
+// The Agency API with a token that the API signed when the page loaded. With "yes" stored, Customer.io's Data Pipelines
+// snippet records the visit with its click IDs, and a form the API takes identifies the visitor and sends the event
+// "Tell me more submitted".
 const CHOICE = "mops-consent";
 const UTM_TAGS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const CLICK_IDS = ["gclid", "gbraid", "wbraid", "fbclid", "li_fat_id", "msclkid", "ttclid"];
@@ -8,12 +9,14 @@ const CLICK_IDS = ["gclid", "gbraid", "wbraid", "fbclid", "li_fat_id", "msclkid"
 const WRITE_KEY = "b5c0a184e52452339783";
 // The Data Pipelines host of the EU data centre.
 const EDGE_URL = "https://cdp-eu.customer.io";
-// The longest wait, in ms, for Customer.io to take the form event before the form posts anyway.
-const FORM_WAIT = 1000;
-// The wait, in ms, before the bot guard's field check is set: longer than a scripted post takes.
-const CHECK_DELAY = 3000;
-const CHECK_VALUE = "human";
+// The API of the form: api.mops.run on mops.run, and port 8000 of the page's host elsewhere, as in make run.
+const API = location.hostname === "mops.run" ? "https://api.mops.run/v0" : `${location.protocol}//${location.hostname}:8000/v0`;
+// The youngest token, in ms, that the API takes: longer than a scripted post takes.
+const TOKEN_AGE = 3000;
 const form = document.querySelector("#tell-me-more form");
+const formError = document.getElementById("form-error");
+// Customer.io's queue once tracking started, for the form's calls.
+let analytics = null;
 
 function storedChoice() {
   try {
@@ -50,32 +53,65 @@ function loadCustomerIo() {
 }
 
 function startTracking() {
-  const analytics = loadCustomerIo();
+  analytics = loadCustomerIo();
   analytics.page(urlParameters(CLICK_IDS));
-  form.addEventListener("submit", (event) => {
-    // A post that fails the bot guard sends no identify call, which would create a profile that the thanks
-    // automation never sees or deletes.
-    if (form.elements.check.value !== CHECK_VALUE) return;
-    event.preventDefault();
-    const email = form.elements.email.value;
-    let posted = false;
-    const post = () => {
-      if (!posted) {
-        posted = true;
-        form.submit();
-      }
-    };
-    analytics.identify(email, { email });
-    // The ticked interests, as the keys of their fields interest_<interest>, in the order of the form.
-    const interests = [...form.querySelectorAll(".interests input:checked")].map((box) => box.name.replace("interest_", ""));
-    analytics.track("Tell me more submitted", { ...urlParameters([...UTM_TAGS, ...CLICK_IDS]), interests }, {}, post);
-    setTimeout(post, FORM_WAIT);
-  });
 }
 
-setTimeout(() => {
-  form.elements.check.value = CHECK_VALUE;
-}, CHECK_DELAY);
+/** A token of the API, or null when the API does not answer. */
+async function fetchToken() {
+  try {
+    const response = await fetch(`${API}/tell-me-more/token`);
+    return response.ok ? (await response.json()).token : null;
+  } catch {
+    return null;
+  }
+}
+
+let token = fetchToken();
+
+/** Whether the API takes the form: a 202 answer to its post. */
+async function post(body) {
+  try {
+    const response = await fetch(`${API}/tell-me-more`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return response.status === 202;
+  } catch {
+    return false;
+  }
+}
+
+let sending = false;
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  // A second press while a form is sent would count twice toward the API's limit.
+  if (sending) return;
+  sending = true;
+  formError.hidden = true;
+  if (!(await token)) {
+    // The first request failed: a new token, sent once it is old enough for the API.
+    token = fetchToken();
+    if (await token) await new Promise((resolve) => setTimeout(resolve, TOKEN_AGE));
+  }
+  const email = form.elements.email.value;
+  // The ticked interests, as the keys of their fields interest_<interest>, in the order of the form.
+  const interests = [...form.querySelectorAll(".interests input:checked")].map((box) => box.name.replace("interest_", ""));
+  // Without a token the API would answer like a passing post and drop the address, so nothing is sent.
+  const taken = (await token) !== null && (await post({ email, interests, website: form.elements.website.value, token: await token }));
+  sending = false;
+  if (!taken) {
+    formError.hidden = false;
+    return;
+  }
+  location.hash = "thanks";
+  if (analytics) {
+    analytics.identify(email, { email });
+    analytics.track("Tell me more submitted", { ...urlParameters([...UTM_TAGS, ...CLICK_IDS]), interests });
+  }
+});
 
 const choice = storedChoice();
 if (choice === "yes") {

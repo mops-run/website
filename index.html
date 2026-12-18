@@ -32,6 +32,8 @@
         ]
       }
     </script>
+    <!-- Without JavaScript the form cannot get its token, so the note below takes its place (ui.md, main: no script). -->
+    <noscript><style>.signup, #consent { display: none; }</style></noscript>
   </head>
   <body>
     <header class="site-header">
@@ -259,14 +261,14 @@
         <div class="wrap stack">
           <h2 id="cta-heading">Interested?</h2>
           <p class="sub">mops is in development. Leave your email to hear more and try it when ready.</p>
-          <form class="signup" method="post" action="https://eu.customerioforms.com/forms/submit_action?site_id=4153de1a5bd8facf9814&amp;form_id=tell-me-more&amp;success_url=https%3A%2F%2Fmops.run%2F%23thanks" aria-labelledby="cta-heading">
+          <form class="signup" aria-labelledby="cta-heading">
             <fieldset class="interests" aria-label="What is your interest?">
-              <label><input type="checkbox" name="interest_developer" value="yes" />I write code</label>
-              <label><input type="checkbox" name="interest_marketer" value="yes" />I run marketing for my company</label>
-              <label><input type="checkbox" name="interest_agency" value="yes" />I run marketing for clients</label>
-              <label><input type="checkbox" name="interest_investor" value="yes" />I invest in startups</label>
-              <label><input type="checkbox" name="interest_agent" value="yes" />I'm an agent</label>
-              <label><input type="checkbox" name="interest_curious" value="yes" />Just curious</label>
+              <label><input type="checkbox" name="interest_developer" />I write code</label>
+              <label><input type="checkbox" name="interest_marketer" />I run marketing for my company</label>
+              <label><input type="checkbox" name="interest_agency" />I run marketing for clients</label>
+              <label><input type="checkbox" name="interest_investor" />I invest in startups</label>
+              <label><input type="checkbox" name="interest_agent" />I'm an agent</label>
+              <label><input type="checkbox" name="interest_curious" />Just curious</label>
             </fieldset>
             <label for="email">Email</label>
             <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="consent" />
@@ -274,10 +276,11 @@
               <label for="website">Website</label>
               <input id="website" type="text" name="website" tabindex="-1" autocomplete="off" />
             </div>
-            <input type="hidden" name="check" value="" />
             <button class="button primary" type="submit">Tell me more</button>
           </form>
           <p id="thanks" class="thanks" role="status">Thanks. Check your inbox for an email from max@mops.run, and reply to tell mops what you need.</p>
+          <p id="form-error" class="sub form-error" role="alert" hidden>mops couldn't take your address right now. Try again in a few minutes, or write to <a href="mailto:run@mops.run">run@mops.run</a>.</p>
+          <noscript><p class="sub no-script">The form needs JavaScript. Without it, write to <a href="mailto:run@mops.run">run@mops.run</a>.</p></noscript>
           <p id="consent" class="sub">Emails are about mops only. Unsubscribe at any time.</p>
         </div>
       </section>

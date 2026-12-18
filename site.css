@@ -115,7 +115,8 @@ button.button { border: 0; cursor: pointer; }
 .signup .trap { position: absolute; left: -9999px; }
 .thanks { display: none; }
 .thanks:target { display: block; }
-.thanks:target + #consent { display: none; }
+/* The thanks note or the error note takes the place of the line under the form (ui.md, main: thanks and main: error). */
+.thanks:target ~ #consent, .form-error:not([hidden]) ~ #consent { display: none; }
 
 .badge {
   display: inline-block;
